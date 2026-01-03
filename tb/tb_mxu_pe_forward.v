@@ -20,7 +20,10 @@ module tb_mxu_pe_forward;
 
   // Instantiate the Device Under Test (DUT)
   mxu_pe_forward #(
-      .Y_INDEX(8'd5)  // Using a arbitrary Y_INDEX value for testing
+      .Y_INDEX(8'd5),  // Using a arbitrary Y_INDEX value for testing
+      .WEIGHT_WIDTH(8),
+      .ACTIVATION_WIDTH(8),
+      .PARTIAL_SUM_WIDTH(24)
   ) dut (
       .load_phase(load_phase),
       .load_weight_target_y(load_weight_target_y),

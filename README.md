@@ -37,10 +37,10 @@ Testing the 4-stage processing element:
 Use [`synth_module.sh`](./synth_module.sh):
 
 ```bash
-# adder2_unsigned module
-./synth_module.sh -m adder2_unsigned -i rtl/adder2_unsigned.v -o adder2_unsigned_synth.v
 # mxu_pe_forward module
-./synth_module.sh -m mxu_pe_forward -i rtl/mxu_pe_forward.v -o mxu_pe_forward_synth.v
+./synth_module.sh -m mxu_pe_forward -i rtl/mxu_pe_forward.v -o synth_out/mxu_pe_forward_synth.aig
+# Specifying bit-width and forcing Yosys to use SiDB-optimized ALUs
+./synth_module.sh -m mxu_pe_forward -i rtl/mxu_pe_forward.v -o synth_out/mxu_pe_forward_yosys_force_custom_synth_w8a8.aig --weight-width 8 --activation-width 8 --partial-sum-width 24 --force-yosys-ripple-carry-adder --force-yosys-array-multiplier
 ```
 
 ### Gate-level to hex
