@@ -1,8 +1,10 @@
 # SiDB MXU Implemented in Verilog
 
-This repository contains the Verilog implementation of a processing element of the TPUv1's Matrix Multiply Unit (MXU).
+This repository contains the Verilog implementation of a processing element of the TPUv1's Matrix Multiply Unit (MXU). The codebase accompanies the manuscript, [Building a Machine Learning Accelerator with Silicon Dangling Bonds: From Verilog to Quantum Dot Layout](https://ieeexplore.ieee.org/abstract/document/11113747), which was presented at IEEE NANO 2025 and was honored with the Best Student Paper Award at the conference.
 
-Please check the [Releases](https://github.com/samuelshng/sidb-mxu-verilog/releases) page for logic networks and layouts that were generated for the submitted paper.
+Please check the [Releases](https://github.com/samuelshng/sidb-mxu-verilog/releases) page for logic networks and layouts that were produced for the submitted paper.
+
+A journal extension has been submitted and is undergoing peer review. Relevant new code can be reviewed under this PR: https://github.com/samuelshng/sidb-mxu-verilog/pull/1
 
 ## Dependencies
 
