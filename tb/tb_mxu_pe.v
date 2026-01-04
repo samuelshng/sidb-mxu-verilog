@@ -22,7 +22,10 @@ module tb_mxu_pe;
 
   // Instantiate the Device Under Test (DUT)
   mxu_pe #(
-      .Y_INDEX(8'd5)  // Using an arbitrary Y_INDEX value for testing
+      .Y_INDEX(8'd5),  // Using an arbitrary Y_INDEX value for testing
+      .WEIGHT_WIDTH(8),
+      .ACTIVATION_WIDTH(8),
+      .PARTIAL_SUM_WIDTH(24)
   ) dut (
       .clk(clk),
       .rst_n(rst_n),
@@ -65,6 +68,22 @@ module tb_mxu_pe;
       @(posedge clk);
     end
   endtask
+
+  // Monitor to track important signals at each clock edge and 1ns after
+  //   initial begin
+  //     $display("Starting signal monitor");
+  //     repeat (100) begin
+  //       @(posedge clk);
+  //       #1;  // 1ns after the positive edge
+  //       $display("MONITOR @posedge+1ns: internal_weight_mem = %d, forward_pe.weight_mem = %d",
+  //                dut.internal_weight_mem, dut.forward_pe.weight_mem);
+
+  //       @(negedge clk);
+  //       #1;  // 1ns after the negative edge
+  //       $display("MONITOR @negedge+1ns: internal_weight_mem = %d, forward_pe.weight_mem = %d",
+  //                dut.internal_weight_mem, dut.forward_pe.weight_mem);
+  //     end
+  //   end
 
   // Main test sequence
   initial begin
@@ -387,6 +406,14 @@ module tb_mxu_pe;
     end else begin
       $display("Test 4.4 passed: MAC operation passed");
     end
+
+    // ===== Test Case 5: Test MAC operation on large numbers =====
+    $display("\n===== Test Case 5: Test MAC operation on large numbers =====");
+
+    // Reset for a clean test
+    clear_mxu();
+
+    // TODO: implement
 
     // Summarize results
     $display("\n===== Test Summary =====");
